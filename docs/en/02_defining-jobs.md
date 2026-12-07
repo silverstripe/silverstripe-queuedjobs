@@ -111,7 +111,7 @@ and while this module solves a specific problem, it may in fact be better workin
 
 It is highly recommended to use the job steps feature in your jobs.
 Job steps are required to avoid long-running jobs from being falsely detected as stale
-(see [Troubleshooting: Jobs are marked as broken when they aren't](troubleshooting#broken)).
+(see [Troubleshooting: Jobs are marked as broken when they aren't](08_troubleshooting.md#jobs-are-marked-as-broken-when-they-are-not)).
 
 The job step feature has two main purposes.
 
