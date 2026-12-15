@@ -43,7 +43,7 @@ A long running job *Symbiote\QueuedJobs\Services\QueuedJob* may fool the system 
 `currentStep` hasn't been incremented). To avoid this scenario, you can set `$this->currentStep = -1` in your job's
 constructor, to prevent any health checks detecting the job.
 
-## Jobs are marked as broken when they are mot
+## Jobs are marked as broken when they are not
 
 Jobs track their execution in steps - as the job runs it increments the "steps" that have been run. Periodically jobs
 are checked to ensure they are healthy. This asserts the count of steps on a job is always increasing between health
