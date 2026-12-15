@@ -158,7 +158,7 @@ So while this is the easiest setup (zero config or system dependencies),
 there are more robust alternatives:
 
 - [inotifywait](./04_immediate-jobs.md#inotifywait): Works based on watching files. Useful for immediate jobs.
-- [lsyncd](./04_immediate-jobs#lsyncd): Alternative based on watching files.
+- [lsyncd](04_immediate-jobs.md#lsyncd): Alternative based on watching files.
 
 ## Logging and error reporting
 
@@ -179,7 +179,7 @@ particularly when running multiple jobs concurrently.
 Immediate jobs run through [`ProcessJobQueueTask`](api:Symbiote\QueuedJobs\Tasks\ProcessJobQueueTask) will also
 log to stderr and stdout when run through the command-line (incl. cron execution).  
 Queued jobs run this way may not log consistently to stdout and stderr,
-see [Troubleshooting](troubleshooting)
+see [Troubleshooting](08_troubleshooting.md)
 
 ## Default jobs
 
