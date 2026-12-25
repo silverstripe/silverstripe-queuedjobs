@@ -5,6 +5,7 @@ namespace Symbiote\QueuedJobs\Tests;
 use SilverStripe\Dev\SapphireTest;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\ORM\FieldType\DBDatetime;
+use Symbiote\QueuedJobs\DataObjects\QueuedJobDescriptor;
 use Symbiote\QueuedJobs\Jobs\CleanupJob;
 
 /**
@@ -69,6 +70,30 @@ class CleanupJobTest extends SapphireTest
         $job->process();
         $data = $job->getJobData();
         $this->assertStringContainsString("2 jobs cleaned up.", $data->messages[0]);
+    }
+
+    public function testByNumberKeepsMostRecentJobs()
+    {
+        $job = new CleanupJob();
+        Config::modify()->set(CleanupJob::class, 'cleanup_method', 'number');
+        Config::modify()->set(CleanupJob::class, 'cleanup_value', 3);
+        Config::inst()->remove(CleanupJob::class, 'cleanup_statuses');
+        Config::modify()->set(
+            CleanupJob::class,
+            'cleanup_statuses',
+            array('Broken', 'Complete', 'New')
+        );
+        $job->process();
+
+        $remainingIDs = QueuedJobDescriptor::get()->column('ID');
+        $expectedIDs = [
+            $this->idFromFixture(QueuedJobDescriptor::class, 'fourth'),
+            $this->idFromFixture(QueuedJobDescriptor::class, 'fifth'),
+            $this->idFromFixture(QueuedJobDescriptor::class, 'sixth'),
+        ];
+        sort($remainingIDs);
+        sort($expectedIDs);
+        $this->assertSame($expectedIDs, $remainingIDs, 'The 3 most recently edited jobs should be kept');
     }
 
     public function testByStatus()

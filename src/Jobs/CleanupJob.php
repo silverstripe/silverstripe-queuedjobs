@@ -127,7 +127,7 @@ class CleanupJob extends AbstractQueuedJob
                     'SELECT "ID"
 					FROM "QueuedJobDescriptor"
 					ORDER BY "LastEdited"
-					ASC LIMIT ' . $this->config()->cleanup_value
+					DESC LIMIT ' . $this->config()->cleanup_value
                 );
                 $freshJobIDs = implode('\', \'', $fresh->column("ID"));
 
